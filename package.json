@@ -1,0 +1,16 @@
+{
+  "name": "book-notes-library",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test server.test.js"
+  },
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^5.1.0",
+    "pg": "^8.16.0"
+  },
+  "description": "Derek Sivers-inspired PostgreSQL/SQLite Book Notes Library integrating the Open Library Covers API by ISBN with multi-criteria sorting",
+  "license": "MIT"
+}

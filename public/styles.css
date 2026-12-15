@@ -1,0 +1,24 @@
+body { margin:0; font-family:system-ui,sans-serif; background:#faf6f0; color:#241e1a; line-height:1.6; }
+.wrap { max-width:900px; margin:0 auto; padding:1.25rem; }
+.header { background:#fff; border-bottom:1px solid #e4d8c8; }
+.header-inner { display:flex; justify-content:space-between; align-items:center; gap:1rem; }
+.eyebrow { margin:0; color:#b84b24; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; }
+h1 { font-family:Georgia,serif; margin:0.2rem 0 0; }
+.btn-primary { background:#b84b24; color:#fff; border:none; border-radius:8px; padding:0.6rem 1.15rem; text-decoration:none; font-weight:600; cursor:pointer; }
+.sort-bar { display:flex; gap:0.6rem; align-items:center; margin:0.75rem 0 1.25rem; font-size:0.92rem; color:#665c53; }
+.sort-bar a { text-decoration:none; color:#665c53; padding:0.3rem 0.75rem; border:1px solid #e4d8c8; border-radius:999px; background:#fff; }
+.sort-bar a.active { background:#b84b24; color:#fff; border-color:#b84b24; }
+.book-card { display:flex; gap:1.35rem; background:#fff; border:1px solid #e4d8c8; border-radius:14px; padding:1.35rem; margin-bottom:1rem; }
+.cover { width:104px; height:156px; object-fit:cover; border-radius:8px; background:#eee5d8; flex-shrink:0; }
+.book-body h2 { font-family:Georgia,serif; margin:0 0 0.3rem; }
+.meta { margin:0 0 0.7rem; font-size:0.88rem; color:#665c53; }
+.notes { margin:0 0 0.85rem; }
+.actions { display:flex; gap:1rem; align-items:center; }
+.actions a { color:#b84b24; font-weight:600; text-decoration:none; }
+.danger { background:none; border:none; color:#b42318; font-weight:600; cursor:pointer; padding:0; font:inherit; }
+.form-card { background:#fff; border:1px solid #e4d8c8; border-radius:14px; padding:1.75rem; }
+label { display:block; font-weight:600; margin-bottom:1rem; }
+input, textarea { width:100%; margin-top:0.35rem; padding:0.65rem; border:1px solid #d5c8b6; border-radius:8px; font:inherit; box-sizing:border-box; }
+.grid-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; }
+.error { color:#b42318; font-weight:600; }
+@media (max-width:640px) { .book-card { flex-direction:column; } .grid-3 { grid-template-columns:1fr; } }

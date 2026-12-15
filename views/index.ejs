@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book Notes Library — Capstone 5</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="wrap header-inner">
+      <div>
+        <p class="eyebrow">Capstone Project 5 · PostgreSQL + Open Library Covers API</p>
+        <h1>Saptarshi's Book Notes</h1>
+      </div>
+      <a class="btn-primary" href="/books/new">+ Add Book</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="sort-bar">
+      <span>Sort by:</span>
+      <a class="<%= sort === 'rating' ? 'active' : '' %>" href="/?sort=rating">Top Rated</a>
+      <a class="<%= sort === 'recency' ? 'active' : '' %>" href="/?sort=recency">Most Recent</a>
+      <a class="<%= sort === 'title' ? 'active' : '' %>" href="/?sort=title">Title A–Z</a>
+    </div>
+
+    <div class="book-list">
+      <% books.forEach((book) => { %>
+        <article class="book-card">
+          <img class="cover" src="<%= book.coverUrl %>" alt="Cover of <%= book.title %>" loading="lazy" />
+          <div class="book-body">
+            <h2><%= book.title %></h2>
+            <p class="meta">By <strong><%= book.author %></strong> · Read <%= book.date_read %> · ISBN <%= book.isbn %> · Rating: <strong><%= book.rating %>/5</strong></p>
+            <p class="notes"><%= book.notes %></p>
+            <div class="actions">
+              <a href="/books/<%= book.id %>/edit">Edit Notes</a>
+              <form action="/books/<%= book.id %>/delete" method="POST" style="display:inline;">
+                <button type="submit" class="danger">Delete</button>
+              </form>
+            </div>
+          </div>
+        </article>
+      <% }) %>
+    </div>
+  </main>
+</body>
+</html>

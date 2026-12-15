@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= book && book.id ? "Edit Book Notes" : "Add Book Notes" %></title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main class="wrap">
+    <section class="form-card">
+      <h1><%= book && book.id ? "Edit Book Notes" : "Add Book to Library" %></h1>
+      <% if (error) { %><p class="error"><%= error %></p><% } %>
+      <form action="<%= book && book.id ? `/books/${book.id}/edit` : '/books' %>" method="POST">
+        <label>Title <input name="title" required maxlength="180" value="<%= book ? book.title : '' %>" /></label>
+        <label>Author <input name="author" required maxlength="120" value="<%= book ? book.author : '' %>" /></label>
+        <div class="grid-3">
+          <label>ISBN <input name="isbn" required maxlength="20" placeholder="9780134685991" value="<%= book ? book.isbn : '' %>" /></label>
+          <label>Rating (1–5) <input type="number" name="rating" min="1" max="5" required value="<%= book ? book.rating : 5 %>" /></label>
+          <label>Date Read <input type="date" name="date_read" required value="<%= book ? book.date_read : new Date().toISOString().slice(0,10) %>" /></label>
+        </div>
+        <label>Notes &amp; Takeaways <textarea name="notes" rows="6" required maxlength="4000"><%= book ? book.notes : '' %></textarea></label>
+        <div class="actions">
+          <button type="submit" class="btn-primary">Save Book</button>
+          <a href="/">Cancel</a>
+        </div>
+      </form>
+    </section>
+  </main>
+</body>
+</html>
